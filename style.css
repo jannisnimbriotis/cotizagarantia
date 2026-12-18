@@ -107,7 +107,8 @@ input:focus, select:focus { outline: none; border-color: var(--teal); box-shadow
 .opt:hover { border-color: var(--teal); }
 .opt.current { border-color: var(--navy); background: var(--navy); color: var(--white); }
 .opt__d { display: block; font-size: .8rem; opacity: .8; }
-.opt__v { display: block; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+/* La cifra se achica según el ancho de pantalla para que montos grandes no se salgan de la tarjeta */
+.opt__v { display: block; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: clamp(.78rem, 3.6vw, 1.1rem); font-variant-numeric: tabular-nums; white-space: nowrap; letter-spacing: -.2px; }
 .opt__p { display: block; font-size: .75rem; opacity: .75; }
 
 .aviso { margin: 20px 0 32px; font-size: .8rem; color: var(--muted); max-width: 760px; }
@@ -124,5 +125,4 @@ input:focus, select:focus { outline: none; border-color: var(--teal); box-shadow
 @media (max-width: 380px) {
   .compare { gap: 6px; }
   .opt { padding: 10px 4px; }
-  .opt__v { font-size: 1rem; }
 }
