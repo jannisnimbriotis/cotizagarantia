@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CotizaGarantía · Cotizador de garantías y standby</title>
+  <meta name="description" content="Calcula al instante el costo estimado de una garantía bancaria o una carta de crédito standby.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top__inner">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28"><path d="M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7L16 2z" fill="currentColor"/><path d="m11 16 3.5 3.5L21.5 12" fill="none" stroke="#0B2A3C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="brand__name">Cotiza<b>Garantía</b></span>
+      </div>
+      <p class="top__tag">Garantías bancarias y standby · costo al instante</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>¿Cuánto te cuesta tu garantía?</h1>
+      <p>Elige el tipo, el monto y el plazo. Te mostramos la comisión, los gastos y el total estimado en segundos.</p>
+    </section>
+
+    <div id="ultima" class="ultima" hidden>
+      <span id="ultimaTexto"></span>
+      <button type="button" id="verUltima" class="link">Ver mi última cotización</button>
+    </div>
+
+    <div class="grid">
+      <!-- Función 1: Cotizar -->
+      <form id="form" class="card form" novalidate>
+        <h2 class="card__title"><span class="step">1</span> Datos de la garantía</h2>
+
+        <label class="field">
+          <span>Tipo de garantía</span>
+          <select id="tipo" required>
+            <option value="">Selecciona un tipo</option>
+          </select>
+          <small class="hint" id="tipoInfo"></small>
+          <small class="error" id="errTipo"></small>
+        </label>
+
+        <label class="field">
+          <span>Monto garantizado (USD)</span>
+          <input id="monto" type="number" inputmode="decimal" min="1000" max="5000000" step="100" placeholder="Ej.: 50000" required>
+          <small class="error" id="errMonto"></small>
+        </label>
+
+        <label class="field">
+          <span>Plazo (días)</span>
+          <input id="plazo" type="number" inputmode="numeric" min="30" max="720" step="1" placeholder="Ej.: 180" required>
+          <div class="chips" role="group" aria-label="Plazos rápidos">
+            <button type="button" class="chip" data-dias="90">90</button>
+            <button type="button" class="chip" data-dias="180">180</button>
+            <button type="button" class="chip" data-dias="360">360</button>
+          </div>
+          <small class="error" id="errPlazo"></small>
+        </label>
+
+        <label class="field">
+          <span>Empresa <em>(opcional)</em></span>
+          <input id="empresa" type="text" maxlength="80" placeholder="Nombre de tu empresa" autocomplete="organization">
+        </label>
+
+        <label class="field">
+          <span>Correo de tu ejecutivo <em>(opcional)</em></span>
+          <input id="ejecutivo" type="email" maxlength="120" placeholder="ejecutivo@banco.com" autocomplete="email" inputmode="email">
+          <small class="hint">Si lo pones, la solicitud le llega directo.</small>
+          <small class="error" id="errEjecutivo"></small>
+        </label>
+
+        <button type="submit" class="btn btn--primary">Calcular costo</button>
+      </form>
+
+      <!-- Funciones 2 y 3: Desglose, comparación y envío -->
+      <section id="resultado" class="card result" aria-live="polite">
+        <div id="vacio" class="empty">
+          <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><rect x="8" y="14" width="48" height="36" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M8 24h48M18 36h12M18 42h20" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+          <p>Completa los datos y presiona <b>Calcular costo</b>.</p>
+        </div>
+
+        <div id="lleno" hidden>
+          <p class="result__label" id="resTipo"></p>
+          <p class="result__total" id="resTotal"></p>
+          <p class="result__sub" id="resSub"></p>
+
+          <h3 class="card__title"><span class="step">2</span> Desglose</h3>
+          <table class="table">
+            <tbody id="desglose"></tbody>
+            <tfoot>
+              <tr><th>Total estimado</th><td id="resTotal2"></td></tr>
+            </tfoot>
+          </table>
+
+          <h3 class="card__title">¿Y si cambias el plazo?</h3>
+          <div class="compare" id="comparar"></div>
+
+          <h3 class="card__title"><span class="step">3</span> Solicítala</h3>
+          <a id="enviar" class="btn btn--accent" href="#">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m3 6 9 7 9-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            Enviar solicitud por correo
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <p class="aviso">Valores referenciales con tarifas de ejemplo. No son tarifas de ninguna entidad financiera, no incluyen impuestos y no constituyen una oferta. El costo final depende de la aprobación del banco emisor.</p>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">CotizaGarantía · Programa de Inteligencia Artificial Aplicada · Sesión 7</div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
